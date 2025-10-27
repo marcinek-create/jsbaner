@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animowany Baner Hallowinowe Promocje</title>
+    <style>
+/* Ustawienia Ogólne */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif; /* Użyj konkretnej czcionki dla wyglądu "Halloweenowego" */
+    background-color: #000;
+}
+
+/* 🖼️ Kontener Banera */
+.banner-container {
+    width: 100%;
+    /* Ograniczenie szerokości dla dużych ekranów, np. 1800px */
+    max-width: 1800px; 
+    margin: 0 auto;
+}
+
+.banner {
+    width: 100%;
+    /* Stosunek wysokości do szerokości dla desktop (420/1800 ≈ 0.2333) */
+    padding-bottom: 23.333%; 
+    position: relative;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    overflow: hidden; /* Ważne, by ukryć animowany slogan na początku */
+}
+
+/* 💻 Desktop (min-width: 901px) */
+.banner {
+    /* Załaduj grafikę 1800x420px */
+    background-image: url('hellowinowe-promocje-topbaner-1800x420px.jpg'); 
+}
+
+/* 📱 Tablet (min-width: 421px i max-width: 900px) */
+@media (min-width: 421px) and (max-width: 900px) {
+    .banner {
+        /* Załaduj grafikę 900x210px */
+        background-image: url('hellowinowe-promocje-topbaner-900x210px.jpg'); 
+        /* Stosunek wysokości do szerokości (210/900 ≈ 0.2333) */
+        padding-bottom: 23.333%;
+    }
+}
+
+/* 🤳 Mobile (max-width: 420px) */
+@media (max-width: 420px) {
+    .banner {
+        /* Załaduj grafikę 420x280px */
+        background-image: url('hellowinowe-promocje-topbaner-420x280px.jpg'); 
+        /* Stosunek wysokości do szerokości (280/420 ≈ 0.666) */
+        padding-bottom: 66.666%;
+    }
+}
+
+
+/* --- Stylizacja Treści i Animacja --- */
+
+.content-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Wyrównanie do środka w pionie */
+    align-items: flex-start; /* Wyrównanie do lewej */
+    padding-left: 5%; /* Odstęp od lewej krawędzi */
+}
+
+/* 🎃 Slogan */
+.slogan {
+    color: white;
+    font-size: 5vw; /* Responsywna wielkość czcionki */
+    line-height: 1;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    margin: 0 0 20px 0;
+    font-weight: bold;
+    /* Domyślne stany przed animacją (nadpisane przez JS) */
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.slogan .line-1, .slogan .line-2 {
+    display: block;
+}
+
+/* 🎬 Keyframes dla Sloganu */
+@keyframes slideInFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(100%); /* Start poza ekranem po prawej */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0); /* Koniec na swojej pozycji */
+    }
+}
+
+/* ➡️ Przycisk CTA */
+.cta-button {
+    text-decoration: none;
+    color: white;
+    background-color: #8B0000; /* Ciemny bordowy/czerwień */
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    /* Domyślny stan: ukryty (nadpisane przez JS) */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.cta-button:hover {
+    background-color: #B22222; /* Jaśniejszy kolor po najechaniu */
+}
+
+/* --- Miejsce na stylizację Mgły --- */
+
+/* 🌫️ Animacja Warstwy Mgły */
+.fog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Ustawienie szerokości na 300% zapewnia, że mgła może się płynnie przesuwać na dużą odległość */
+    width: 300%; 
+    height: 100%;
+    /* Wymagany przezroczysty obrazek "fog-texture.png" */
+    background: url('fog-texture.png') repeat-x center center; 
+    background-size: 50% 100%; /* Dwa powtórzenia na 100% wysokości banera */
+    opacity: 0.6; 
+    pointer-events: none; 
+    z-index: 10; /* Upewnij się, że mgła jest nad tłem, ale pod sloganem */
+    animation: fogMovement 60s linear infinite; /* Wolniejsza, płynniejsza animacja */
+}
+
+@keyframes fogMovement {
+    0% { transform: translateX(0); }
+    /* Przesunięcie o 1/3 szerokości, co daje wrażenie ciągłego ruchu */
+    100% { transform: translateX(-33.333%); } 
+}
+
+/* 🌫️ Animacja Mgły (przykładowa, wymaga dodatkowej grafiki/warstwy) */
+
+
+@keyframes fogMovement {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Przesuwa warstwę o połowę */
+}
+
+/* UWAGA: Efekt mrugających oczu dyni wymaga precyzyjnego pozycjonowania dyni 
+jako osobnych elementów (divów) i zastosowania animacji krokowej (steps) lub 
+zmiany klas w JS/CSS dla tła. */
+</style>
+</head>
+<body>
+
+    <div class="banner-container">
+        <div class="banner">
+            
+            <div class="fog-overlay"></div>
+
+            <div class="content-area">
+                <h1 class="slogan" id="animatedSlogan">
+                    <span class="line-1">HALLOWINOWE</span>
+                    <span class="line-2">PROMOCJE</span>
+                </h1>
+                
+                <a href="#" class="cta-button" id="ctaButton">ZOBACZ WSZYSTKIE</a>
+            </div>
+
+            </div>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const slogan = document.getElementById('animatedSlogan');
+    const ctaButton = document.getElementById('ctaButton');
+    
+    // ⚙️ Ustawienia animacji
+    const sloganDuration = 1.5; // Czas trwania animacji w sekundach
+    const ctaDelay = 0.5; // Opóźnienie pojawienia się przycisku po zakończeniu sloganu
+    
+    // 1. Animacja Sloganu
+    // Używamy CSS transition/animation do obsługi wjazdu i opacity.
+    
+    // Zastosowanie animacji po krótkim opóźnieniu dla pewności, że CSS się załaduje
+    setTimeout(() => {
+        slogan.style.animation = `slideInFadeIn ${sloganDuration}s ease-out forwards`;
+    }, 100);
+
+    // 2. Pojawienie się Przycisku
+    // Przycisk pojawia się po zakończeniu animacji sloganu + opóźnienie
+    const totalDelay = (sloganDuration + ctaDelay) * 1000; // Czas w milisekundach
+
+    setTimeout(() => {
+        // Po opóźnieniu zmieniamy styl, aby przycisk się pojawił
+        ctaButton.style.transition = 'opacity 0.5s ease-in';
+        ctaButton.style.visibility = 'visible';
+        ctaButton.style.opacity = '1';
+    }, totalDelay);
+
+    /* ⚠️ Uwaga: 
+    Jeśli chcesz animować elementy dyni (mrugające oczy) za pomocą JS, 
+    tutaj byłoby miejsce na funkcję: 
+    setInterval(() => { 
+        // Zmieniaj klasę CSS (np. .blinking) na elementach dyni
+    }, 3000); // Co 3 sekundy
+    */
+});
+
+</script>
+</body>
+</html>
